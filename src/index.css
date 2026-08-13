@@ -1,1 +1,215 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@500;600;700;900&display=swap");
 @import "tailwindcss";
+
+@theme {
+  --color-paper: #f2e8d5;
+  --color-cream: #faf3e3;
+  --color-sand: #e7d8bc;
+  --color-line: #d6c29e;
+  --color-ink: #27170c;
+  --color-cocoa: #5b4330;
+  --color-fade: #8a7358;
+  --color-ember: #b0552a;
+  --color-roast: #6e4023;
+  --color-leaf: #66713f;
+  --color-gold: #d29a3a;
+  --color-espresso: #1e110a;
+  --color-mocha: #170d07;
+  --color-milk: #f7ecd9;
+
+  --font-display: "Fraunces", "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  --shadow-card: 6px 6px 0 0 rgba(39, 23, 12, 0.08);
+  --shadow-press: 10px 10px 0 0 rgba(39, 23, 12, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-espresso);
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .kicker {
+    @apply text-[11px] font-medium uppercase tracking-[0.28em];
+  }
+}
+
+/* ---------- 噪点颗粒层 ---------- */
+.noise::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- 滚动显现 ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- 跑马灯 ---------- */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ---------- 旋转印章 ---------- */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 22s linear infinite;
+}
+
+/* ---------- 蒸汽 ---------- */
+@keyframes steam-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scaleX(0.9);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px) scaleX(1.05);
+  }
+}
+.steam path {
+  animation: steam-rise 2.6s ease-in-out infinite;
+}
+.steam path:nth-child(2) {
+  animation-delay: 0.7s;
+}
+.steam path:nth-child(3) {
+  animation-delay: 1.3s;
+}
+
+/* ---------- 购物车角标弹跳 ---------- */
+@keyframes bump {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.45);
+  }
+  70% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.bump {
+  animation: bump 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+/* ---------- 风味条 ---------- */
+.bar-fill {
+  transition: width 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---------- 内容切换淡入 ---------- */
+@keyframes fade-swap {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-swap {
+  animation: fade-swap 0.45s ease both;
+}
+
+/* ---------- 支付成功打勾 ---------- */
+@keyframes draw-check {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.draw-circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  animation: draw-check 0.7s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+.draw-tick {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: draw-check 0.4s 0.65s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+/* ---------- 细滚动条 ---------- */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 999px;
+}
+
+/* ---------- 链接下划线动效 ---------- */
+.link-line {
+  position: relative;
+}
+.link-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1.5px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.link-line:hover::after,
+.link-line.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
